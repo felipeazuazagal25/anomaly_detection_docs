@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Funciones y Clases - My Docs</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">My Docs</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Documentación del Pipeline de Detección de Anomalías en Consumo Eléctrico</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../configuracion_adicional/" class="nav-link">Configuración Adicional</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../entrenamiento/" class="nav-link">Entrenamiento de Modelos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../estructura/" class="nav-link">Estructura del Proyecto</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">Funciones y Clases</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../introduccion/" class="nav-link">Introducción</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../uso/" class="nav-link">Uso del Pipeline de Detección de Anomalías</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../estructura/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../introduccion/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#funciones-y-clases" class="nav-link">Funciones y Clases</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#1-clase-anomalydetectionpipeline" class="nav-link">1. Clase: AnomalyDetectionPipeline</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#2-clase-databasemanager" class="nav-link">2. Clase: DatabaseManager</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#3-clase-datamanipulation" class="nav-link">3. Clase: DataManipulation</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#4-clase-anomalydetector" class="nav-link">4. Clase: AnomalyDetector</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#resumen" class="nav-link">Resumen</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="funciones-y-clases">Funciones y Clases</h1>
+<p>Este documento detalla las funciones y clases principales utilizadas en el <strong>Pipeline de Detección de Anomalías en Consumo Eléctrico</strong>. Cada sección incluye una breve descripción de la funcionalidad y los métodos disponibles.</p>
+<h2 id="1-clase-anomalydetectionpipeline">1. Clase: <code>AnomalyDetectionPipeline</code></h2>
+<ul>
+<li><strong>Descripción:</strong> Clase principal que gestiona el flujo de trabajo del pipeline de detección de anomalías.</li>
+</ul>
+<h3 id="metodos">Métodos:</h3>
+<ul>
+<li>
+<p><strong><code>__init__(self, db_config: dict, upload_results: bool = True, output_csv: bool = False, output_report: bool = True)</code></strong></p>
+</li>
+<li>
+<p><strong>Descripción:</strong> Inicializa la clase con la configuración de la base de datos y opciones de salida.</p>
+</li>
+<li>
+<p><strong>Parámetros:</strong></p>
+<ul>
+<li><code>db_config</code>: Diccionario con la configuración de la base de datos.</li>
+<li><code>upload_results</code>: Indica si se deben subir los resultados a la base de datos.</li>
+<li><code>output_csv</code>: Indica si se deben generar archivos CSV de salida.</li>
+<li><code>output_report</code>: Indica si se debe generar un reporte de salida.</li>
+</ul>
+</li>
+<li>
+<p><strong><code>detect_anomalies(self)</code></strong></p>
+</li>
+<li><strong>Descripción:</strong> Método principal que ejecuta el proceso de detección de anomalías.</li>
+<li><strong>Funcionamiento:</strong> Obtiene datos de la base de datos, calcula residuales y detecta anomalías.</li>
+</ul>
+<h2 id="2-clase-databasemanager">2. Clase: <code>DatabaseManager</code></h2>
+<ul>
+<li><strong>Descripción:</strong> Clase encargada de gestionar la conexión y operaciones con la base de datos.</li>
+</ul>
+<h3 id="metodos_1">Métodos:</h3>
+<ul>
+<li><strong><code>__init__(self, config: dict)</code></strong></li>
+<li><strong>Descripción:</strong> Inicializa la conexión a la base de datos utilizando la configuración proporcionada.</li>
+<li>
+<p><strong><code>get_API_token(self)</code></strong></p>
+</li>
+<li>
+<p><strong>Descripción:</strong> Obtiene un token de acceso para la API.</p>
+</li>
+<li>
+<p><strong><code>create_run_in_db(self, access_token)</code></strong></p>
+</li>
+<li>
+<p><strong>Descripción:</strong> Crea un registro de ejecución en la base de datos.</p>
+</li>
+<li>
+<p><strong><code>update_run_status(self, run_id, access_token, status, message)</code></strong></p>
+</li>
+<li><strong>Descripción:</strong> Actualiza el estado de una ejecución en la base de datos.</li>
+</ul>
+<h2 id="3-clase-datamanipulation">3. Clase: <code>DataManipulation</code></h2>
+<ul>
+<li><strong>Descripción:</strong> Clase que contiene funciones para la manipulación y organización de datos.</li>
+</ul>
+<h3 id="metodos_2">Métodos:</h3>
+<ul>
+<li>
+<p><strong><code>load_data(self, file_path: str)</code></strong></p>
+</li>
+<li>
+<p><strong>Descripción:</strong> Carga datos desde un archivo CSV.</p>
+</li>
+<li>
+<p><strong>Parámetros:</strong></p>
+<ul>
+<li><code>file_path</code>: Ruta del archivo CSV a cargar.</li>
+</ul>
+</li>
+<li>
+<p><strong><code>standardize_data(self, data)</code></strong></p>
+</li>
+<li><strong>Descripción:</strong> Estandariza los datos para asegurar su calidad y consistencia.</li>
+</ul>
+<h2 id="4-clase-anomalydetector">4. Clase: <code>AnomalyDetector</code></h2>
+<ul>
+<li><strong>Descripción:</strong> Clase contenedora que orquesta la ejecución de los tres tipos de detección (T1, T2, T3). Instancia y delega en las clases específicas de cada tipo de anomalía ubicadas en <code>anomaly_detector/t1_0_negative</code>, <code>anomaly_detector/t2_series_break</code> y <code>anomaly_detector/t3_cycle_break</code>.</li>
+</ul>
+<h3 id="metodo-principal">Método principal:</h3>
+<ul>
+<li><code>detect_anomalies(self, original_data: pd.DataFrame) -&gt; dict</code></li>
+<li><strong>Descripción:</strong> Punto de entrada que recibe el dataset completo y devuelve un diccionario con resultados por tipo: <code>{"t1": df_t1, "t2": df_t2, "t3": df_t3}</code>. Valida esquema mínimo (<code>sum_id</code>, <code>fecha</code>, <code>mwh</code>, <code>cons_id</code> / <code>consumo</code> según uso) y gestiona paralelismo / llamadas a submódulos.</li>
+</ul>
+<hr />
+<h3 id="subclase-t1_0_negative-anomaly_detectort1_0_negativealgorithmpy">Subclase: <code>T1_0_Negative</code> (anomaly_detector/t1_0_negative/algorithm.py)</h3>
+<ul>
+<li>
+<p><strong>Descripción:</strong> Detecta valores cero o negativos y violaciones de umbrales simples.</p>
+</li>
+<li>
+<p><code>__init__(self)</code></p>
+</li>
+<li>
+<p>Inicializa parámetros desde <code>parameters.py</code> (<code>k</code>, <code>f</code>, <code>delta</code>, <code>min_threshold</code>, <code>max_threshold</code>).</p>
+</li>
+<li>
+<p><code>detect_anomalies(self, original_data: pd.DataFrame) -&gt; pd.DataFrame</code></p>
+</li>
+<li>
+<p><strong>Descripción:</strong> Devuelve DataFrame con filas marcadas como T1 (columnas mínimas: <code>sum_id</code>, <code>fecha</code>, <code>mwh</code>, <code>cons_id</code>, <code>anomaly_type</code>, <code>detail</code>).</p>
+</li>
+<li>
+<p>Métodos auxiliares:</p>
+</li>
+<li><code>_check_columns(self, df: pd.DataFrame) -&gt; None</code> — valida columnas requeridas.</li>
+<li><code>_identify_negatives(self, df: pd.DataFrame) -&gt; pd.DataFrame</code> — detecta mwh &lt;= 0.</li>
+<li><code>_apply_thresholds(self, df: pd.DataFrame) -&gt; pd.DataFrame</code> — aplica min/max thresholds y marca violaciones.</li>
+<li><code>_format_output(self, df: pd.DataFrame) -&gt; pd.DataFrame</code> — estandariza salida.</li>
+</ul>
+<hr />
+<h3 id="subclase-t2_seriesbreak-anomaly_detectort2_series_breakalgorithmpy">Subclase: <code>T2_SeriesBreak</code> (anomaly_detector/t2_series_break/algorithm.py)</h3>
+<ul>
+<li>
+<p><strong>Descripción:</strong> Detecta rupturas en series usando Median/MAD y modelos Isolation Forest. Maneja entrenamiento / carga de pickles.</p>
+</li>
+<li>
+<p><code>__init__(self)</code></p>
+</li>
+<li>
+<p>Carga parámetros desde <code>paramaters.py</code> y rutas a <code>IF_pickle_objects</code>.</p>
+</li>
+<li>
+<p><code>detect_anomalies(self, original_data: pd.DataFrame) -&gt; pd.DataFrame</code></p>
+</li>
+<li>
+<p>Ejecuta pipeline T2 completo y devuelve DataFrame con detecciones T2.</p>
+</li>
+<li>
+<p>Métodos principales:</p>
+</li>
+<li>
+<p><code>run_median_MAD_all(self, original_data: pd.DataFrame) -&gt; pd.DataFrame</code></p>
+<ul>
+<li>Aplica algoritmo robusto (median ± k * MAD) para todos los <code>sum_id</code>.</li>
+</ul>
+</li>
+<li><code>run_median_MAD_single(self, original_data: pd.DataFrame, sum_id, mode: str="Anomaly") -&gt; pd.DataFrame</code><ul>
+<li>Versión por <code>sum_id</code>.</li>
+</ul>
+</li>
+<li><code>run_IF_all(self, original_data: pd.DataFrame) -&gt; pd.DataFrame</code><ul>
+<li>Aplica Isolation Forest para todos los <code>sum_id</code> (usa pickles si existen).</li>
+</ul>
+</li>
+<li><code>run_IF_single(self, original_data: pd.DataFrame, sum_id) -&gt; pd.DataFrame</code><ul>
+<li>Versión por <code>sum_id</code> que carga modelo pickle correspondiente (o entrena si no existe).</li>
+</ul>
+</li>
+<li><code>train_all_IF(self, original_data: pd.DataFrame, **train_kwargs) -&gt; dict</code><ul>
+<li>Entrena modelos IF por <code>sum_id</code> y guarda <code>.pkl</code> en <code>training/IF_pickle_objects</code> (o la ruta configurada).</li>
+</ul>
+</li>
+<li><code>train_single_IF(self, original_data: pd.DataFrame, sum_id, **train_kwargs) -&gt; object</code><ul>
+<li>Entrena y devuelve modelo para un <code>sum_id</code>.</li>
+</ul>
+</li>
+<li>
+<p>Métodos utilitarios:</p>
+<ul>
+<li><code>preprocess_data(self, df: pd.DataFrame) -&gt; pd.DataFrame</code> — limpieza y feature engineering.</li>
+<li><code>cyclical_encode(self, df: pd.DataFrame, col: str, period: int) -&gt; pd.DataFrame</code> — codifica atributos cíclicos.</li>
+<li><code>scale_mwh_per_week(self, df: pd.DataFrame) -&gt; pd.DataFrame</code> — escalado robusto.</li>
+<li><code>mad_threshold(self, scores: np.ndarray, k: float) -&gt; float</code> — calcula umbral con MAD.</li>
+<li><code>get_optimal_threshold(self, scores, target_n: int) -&gt; float</code> — heurística para seleccionar umbral.</li>
+</ul>
+</li>
+<li>
+<p>Entradas/Salidas: espera <code>original_data</code> con columnas mínimas (<code>sum_id</code>, <code>fecha</code>, <code>mwh</code>). Salida con <code>sum_id</code>, <code>fecha</code>, <code>score</code>, <code>is_anomaly</code>, <code>anomaly_type</code>, <code>detail</code>.</p>
+</li>
+</ul>
+<hr />
+<h3 id="subclase-t3_cyclebreak-anomaly_detectort3_cycle_breakalgorithmpy">Subclase: <code>T3_CycleBreak</code> (anomaly_detector/t3_cycle_break/algorithm.py)</h3>
+<ul>
+<li>
+<p><strong>Descripción:</strong> Detecta cambios en patrones cíclicos usando descomposición MSTL y estadísticas de residuales precomputadas (CSV por <code>sum_id</code> en <code>residuals_stats/</code>).</p>
+</li>
+<li>
+<p><code>__init__(self)</code></p>
+</li>
+<li>
+<p>Carga <code>t3_params</code> desde <code>parameters.py</code> y ruta <code>residuals_stats</code>.</p>
+</li>
+<li>
+<p><code>detect_anomalies(self, original_data: pd.DataFrame) -&gt; pd.DataFrame</code></p>
+</li>
+<li>
+<p>Orquesta ejecución MSTL y detección de cambios de ciclo para todos los <code>sum_id</code>.</p>
+</li>
+<li>
+<p>Métodos principales:</p>
+</li>
+<li>
+<p><code>run_MSTL_all(self, original_data: pd.DataFrame) -&gt; pd.DataFrame</code></p>
+<ul>
+<li>Ejecuta MSTL y calcula residuales para todos los <code>sum_id</code>.</li>
+</ul>
+</li>
+<li><code>run_MSTL_single(self, original_data: pd.DataFrame, sum_id) -&gt; pd.DataFrame</code><ul>
+<li>MSTL para un solo <code>sum_id</code>.</li>
+</ul>
+</li>
+<li><code>_mstl_weekly_amplitude(self, y: pd.Series, periods: list=[4*24, 4*24*7], span_weeks: int=8) -&gt; pd.Series</code><ul>
+<li>Estima amplitud semanal y componente cíclica.</li>
+</ul>
+</li>
+<li><code>_compute_CI(self, result: pd.DataFrame) -&gt; pd.DataFrame</code><ul>
+<li>Calcula intervalos de confianza de residuales.</li>
+</ul>
+</li>
+<li><code>calculate_res_stats_all(self, original_data: pd.DataFrame, out_folder: str=None) -&gt; None</code><ul>
+<li>Calcula y guarda CSV de estadísticas residuales por <code>sum_id</code> en <code>MSTL_residual_stats</code> (o carpeta configurada).</li>
+</ul>
+</li>
+<li><code>calculate_res_stats_single(self, original_data: pd.DataFrame, sum_id, out_file: str=None) -&gt; pd.DataFrame</code><ul>
+<li>Versión por <code>sum_id</code>.</li>
+</ul>
+</li>
+<li>
+<p>Métodos auxiliares:</p>
+<ul>
+<li><code>_preprocess_data(self, original_data: pd.DataFrame) -&gt; pd.DataFrame</code> — asegura frecuencia, rellena huecos.</li>
+<li><code>_detect_cycle_change(self, residuals: pd.Series, res_stats: pd.DataFrame, k: float) -&gt; pd.DataFrame</code> — compara residuales con estadísticas para marcar cambios.</li>
+<li><code>_load_residual_stats(self, sum_id) -&gt; pd.DataFrame</code> — carga CSV correspondiente desde <code>residuals_stats/</code>.</li>
+</ul>
+</li>
+<li>
+<p>Entradas/Salidas: espera <code>original_data</code> con <code>sum_id</code>, <code>fecha</code>, <code>mwh</code>. Salida con <code>sum_id</code>, <code>fecha</code>, <code>residual</code>, <code>ci_lower</code>, <code>ci_upper</code>, <code>is_anomaly</code>, <code>anomaly_type</code>, <code>detail</code>.</p>
+</li>
+</ul>
+<hr />
+<p>Notas finales:</p>
+<ul>
+<li>Todas las subclases devuelven DataFrames con columnas estandarizadas para facilitar la combinación posterior por la pipeline (<code>sum_id</code>, <code>fecha</code>, <code>anomaly_type</code>, <code>detail</code>, <code>score</code>/<code>residual</code> según corresponda).</li>
+<li>Métodos de entrenamiento (IF, cálculo de residual stats) están contemplados en T2/T3 y guardan artefactos en las carpetas <code>IF_pickle_objects/</code> y <code>residuals_stats/</code> respectivamente.</li>
+</ul>
+<h2 id="resumen">Resumen</h2>
+<p>Estas clases y métodos forman la base del pipeline de detección de anomalías, permitiendo la carga, procesamiento y análisis de datos de consumo eléctrico. Asegúrate de revisar cada clase y método para comprender su funcionalidad y cómo se integran en el flujo de trabajo general del sistema.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

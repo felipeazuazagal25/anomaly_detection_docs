@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Entrenamiento de Modelos - My Docs</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">My Docs</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Documentación del Pipeline de Detección de Anomalías en Consumo Eléctrico</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../configuracion_adicional/" class="nav-link">Configuración Adicional</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">Entrenamiento de Modelos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../estructura/" class="nav-link">Estructura del Proyecto</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../funciones_y_clases/" class="nav-link">Funciones y Clases</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../introduccion/" class="nav-link">Introducción</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../uso/" class="nav-link">Uso del Pipeline de Detección de Anomalías</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../configuracion_adicional/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../estructura/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#entrenamiento-de-modelos" class="nav-link">Entrenamiento de Modelos</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#requisitos-previos" class="nav-link">Requisitos Previos</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#tipos-de-entrenamiento" class="nav-link">Tipos de Entrenamiento</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#resultados" class="nav-link">Resultados</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="entrenamiento-de-modelos">Entrenamiento de Modelos</h1>
+<p>El pipeline de detección de anomalías permite el reentrenamiento de modelos y el cálculo de estadísticas de residuales. A continuación se describen los pasos necesarios para llevar a cabo el entrenamiento de los modelos de detección de anomalías.</p>
+<h2 id="requisitos-previos">Requisitos Previos</h2>
+<p>Antes de comenzar el proceso de entrenamiento, asegúrate de tener los siguientes elementos:</p>
+<ol>
+<li>
+<p><strong>Datos Base:</strong><br />
+   Necesitas un archivo CSV con los datos de consumo eléctrico en la ruta <code>training/const_real_and_other_full.csv</code>. Este archivo debe contener las siguientes columnas:</p>
+</li>
+<li>
+<p><code>sum_id</code>: Identificador del punto de medición.</p>
+</li>
+<li><code>fecha</code>: Fecha de la medición.</li>
+<li>
+<p><code>consumo</code>: Valor de consumo eléctrico.</p>
+</li>
+<li>
+<p><strong>Scripts de Entrenamiento:</strong><br />
+   Asegúrate de tener los scripts de entrenamiento disponibles en la carpeta <code>training/</code>.</p>
+</li>
+</ol>
+<h2 id="tipos-de-entrenamiento">Tipos de Entrenamiento</h2>
+<h3 id="1-reentrenamiento-de-isolation-forest-series-breaks-tipo-2">1. Reentrenamiento de Isolation Forest (Series Breaks - Tipo 2)</h3>
+<ul>
+<li><strong>Script:</strong> <code>t2_isolation_forest.py</code></li>
+<li><strong>Descripción:</strong> Este script entrena un modelo Isolation Forest para detectar rupturas en las series temporales.</li>
+<li><strong>Salida:</strong> Archivos <code>.pkl</code> generados que contienen el modelo entrenado.</li>
+<li><strong>Ubicación de salida:</strong> Los archivos <code>.pkl</code> deben ser reemplazados en la carpeta <code>anomaly_detector/t2_series_break/IF_pickle_objects</code>.</li>
+</ul>
+<h4 id="pasos-para-el-reentrenamiento">Pasos para el Reentrenamiento:</h4>
+<ol>
+<li>Ejecuta el script desde la terminal:</li>
+</ol>
+<p><code>bash
+   python training/t2_isolation_forest.py</code></p>
+<ol>
+<li>Una vez completado, copia los archivos <code>.pkl</code> generados a la carpeta correspondiente.</li>
+</ol>
+<h3 id="2-re-calculo-de-estadisticas-de-residuales-cycle-breaks-tipo-3">2. Re-cálculo de Estadísticas de Residuales (Cycle Breaks - Tipo 3)</h3>
+<ul>
+<li><strong>Script:</strong> <code>t3_residual_stats.py</code></li>
+<li><strong>Descripción:</strong> Este script calcula las estadísticas de residuales necesarias para la detección de cambios en ciclos de consumo.</li>
+<li><strong>Salida:</strong> Archivos <code>.csv</code> con las estadísticas de residuales.</li>
+<li><strong>Ubicación de salida:</strong> Los archivos <code>.csv</code> generados deben ser reemplazados en la carpeta <code>anomaly_detector/t3_cycle_break/residuals_stats</code>.</li>
+</ul>
+<h4 id="pasos-para-el-re-calculo">Pasos para el Re-cálculo:</h4>
+<ol>
+<li>Ejecuta el script desde la terminal:</li>
+</ol>
+<p><code>bash
+   python training/t3_residual_stats.py</code></p>
+<ol>
+<li>Una vez completado, copia los archivos <code>.csv</code> generados a la carpeta correspondiente.</li>
+</ol>
+<h2 id="resultados">Resultados</h2>
+<p>Los resultados del entrenamiento se almacenarán en las carpetas designadas. Asegúrate de revisar los archivos de log generados (<code>t2_IF_training_log.txt</code> y otros) para obtener detalles sobre el proceso de entrenamiento y cualquier advertencia o error que pueda haber ocurrido.</p>
+<p>Este proceso garantiza que el pipeline utilice los modelos y estadísticas más recientes para la detección de anomalías en el consumo eléctrico.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>
